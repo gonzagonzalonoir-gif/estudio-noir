@@ -6,6 +6,7 @@ ubicacion: Concordia Entre Rios
 anio: "2026"
 estado: Proyecto, próximo a construirse
 metros: "234"
+resumen: Una fachada continua que cuida la privacidad y un interior abierto, lleno de luz.
 portada: /img/uploads/rendair-sketch-to-render-24-08-2026-a2955aed.png
 galeria:
   - /img/uploads/casa-tamiz-render-interior.png

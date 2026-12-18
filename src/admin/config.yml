@@ -18,6 +18,28 @@ collections:
           - { label: "Foto del estudio, horizontal", name: "estudioImagen1", widget: "image", required: false }
           - { label: "Foto del estudio, vertical (detalle)", name: "estudioImagen2", widget: "image", required: false }
           - { label: "WhatsApp", name: "whatsapp", widget: "string" }
+      - label: "Antes y después"
+        name: "antesDespues"
+        file: "src/_data/antesDespues.json"
+        fields:
+          - label: "Pares de fotos"
+            name: "pares"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Foto de antes", name: "antes", widget: "image" }
+              - { label: "Foto de después", name: "despues", widget: "image" }
+              - { label: "Etiqueta de la foto de después", name: "etiquetaDespues", widget: "string", default: "Después", hint: "Ej: Después, o Ahora si la obra sigue" }
+      - label: "Cómo trabajamos"
+        name: "proceso"
+        file: "src/_data/proceso.json"
+        fields:
+          - label: "Pasos"
+            name: "pasos"
+            widget: "list"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "text" }
 
   - name: "proyectos"
     label: "Proyectos"
@@ -29,13 +51,20 @@ collections:
       - { label: "Tipo de obra", name: "tipo", widget: "string", required: false, hint: "Ej: vivienda unifamiliar, reforma, local comercial, nave industrial" }
       - { label: "Ubicación", name: "ubicacion", widget: "string", required: false }
       - { label: "Año", name: "anio", widget: "string", required: false }
-      - { label: "Estado", name: "estado", widget: "select", required: false, options: ["Proyecto, próximo a construirse", "En construcción", "Obra construida"], hint: "Se muestra junto al proyecto para que quede claro si son renders o fotos de obra" }
+      - { label: "Estado", name: "estado", widget: "select", required: false, options: ["Anteproyecto", "Proyecto", "Proyecto, próximo a construirse", "En construcción", "Obra construida"], hint: "Se muestra junto al proyecto para que quede claro si son renders o fotos de obra" }
       - { label: "Superficie (m²)", name: "metros", widget: "string", required: false }
+      - { label: "Resumen (una línea para la tarjeta del inicio)", name: "resumen", widget: "string", required: false }
       - { label: "Foto de portada", name: "portada", widget: "image", required: false }
       - label: "Galería de fotos"
         name: "galeria"
         widget: "list"
         required: false
         field: { label: "Foto", name: "foto", widget: "image" }
+      - { label: "Primera idea: texto (opcional)", name: "idea_texto", widget: "string", required: false }
+      - label: "Primera idea: renders o láminas (opcional)"
+        name: "idea"
+        widget: "list"
+        required: false
+        field: { label: "Imagen", name: "imagen", widget: "image" }
       - { label: "Orden (los números más bajos aparecen primero)", name: "orden", widget: "number", default: 10, required: false }
       - { label: "Descripción", name: "body", widget: "markdown" }

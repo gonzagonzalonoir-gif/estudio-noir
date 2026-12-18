@@ -1,0 +1,6 @@
+{
+  "pares": [
+    { "titulo": "Remodelación de baño", "antes": "/img/uploads/bano-antes-1.jpg", "despues": "/img/uploads/bano-despues.jpg", "etiquetaDespues": "Después" },
+    { "titulo": "Recuperación de una casa", "antes": "/img/uploads/urquiza-cuarto-antes.jpg", "despues": "/img/uploads/urquiza-cuarto-ahora.jpg", "etiquetaDespues": "Ahora" }
+  ]
+}

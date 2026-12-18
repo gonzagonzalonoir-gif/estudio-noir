@@ -33,4 +33,15 @@ layout: base.njk
     {% endfor %}
   </div>
   {% endif %}
+  {% if idea and idea.length %}
+  <section class="proyecto-page__idea">
+    <p class="section-label">La primera idea</p>
+    {% if idea_texto %}<p class="proyecto-page__idea-texto">{{ idea_texto }}</p>{% endif %}
+    <div class="proyecto-page__galeria">
+      {% for foto in idea %}
+        <img src="{{ foto }}" alt="{{ title }}, primera idea {{ loop.index }}" loading="lazy">
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 </article>

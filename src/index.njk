@@ -16,6 +16,7 @@ description: "Estudio de Arquitectura Noir: proyecto, dirección de obra e inter
   <nav class="site-nav">
     <a href="#estudio">Estudio</a>
     <a href="#servicios">Servicios</a>
+    <a href="#proceso">Cómo trabajamos</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -109,15 +110,41 @@ description: "Estudio de Arquitectura Noir: proyecto, dirección de obra e inter
   </div>
 </section>
 
+<section id="proceso" class="proceso">
+  <div class="wrap">
+    <div class="servicios__head" data-reveal>
+      <h2>Cómo trabajamos</h2>
+      <p class="section-label">03 · Paso a paso</p>
+    </div>
+    <ol class="proceso__pasos">
+      {%- for paso in proceso.pasos %}
+      <li class="proceso__paso" data-reveal>
+        <span class="servicio__num">0{{ loop.index }}</span>
+        <h3>{{ paso.titulo }}</h3>
+        <p>{{ paso.texto }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
 <section id="proyectos" class="proyectos">
   <div class="wrap">
     <div class="proyectos__head" data-reveal>
       <h2>Proyectos</h2>
-      <p class="section-label">03 · Obra y proyecto</p>
+      <p class="section-label">04 · Obra y proyecto</p>
+    </div>
+
+    <div class="filtro" role="group" aria-label="Filtrar proyectos" data-filtro hidden>
+      <button type="button" aria-pressed="true" data-f="todos">Todos</button>
+      <button type="button" aria-pressed="false" data-f="construida">Obras construidas</button>
+      <button type="button" aria-pressed="false" data-f="obra">En obra</button>
+      <button type="button" aria-pressed="false" data-f="proyecto">Proyectos</button>
     </div>
 
     {% for proyecto in collections.proyectos %}
       {% if loop.first %}
+        <div data-estado="{{ proyecto.data.estado | grupoEstado }}">
         <article class="proyecto-feature" data-reveal>
           <div class="proyecto-feature__media">
             <div class="proyecto-feature__zoom">
@@ -140,37 +167,55 @@ description: "Estudio de Arquitectura Noir: proyecto, dirección de obra e inter
             <p style="margin-top:14px"><a class="proyecto-feature__link" href="{{ proyecto.url }}">Ver el proyecto →</a></p>
           </div>
         </article>
+
+        <div class="proyectos-duo" data-reveal>
+          {% for foto in proyecto.data.galeria %}
+            {% if loop.index <= 2 %}
+              <div><img src="{{ foto }}" alt="{{ proyecto.data.title }}, detalle"></div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        </div>
       {% endif %}
     {% endfor %}
 
-    <div class="proyectos-duo" data-reveal>
-      {% for foto in collections.proyectos[0].data.galeria %}
-        {% if loop.index <= 2 %}
-          <div><img src="{{ foto }}" alt="{{ collections.proyectos[0].data.title }}, detalle"></div>
-        {% endif %}
-      {% endfor %}
-    </div>
-
+    <div class="proyectos-grilla">
     {% for proyecto in collections.proyectos %}
       {% if not loop.first %}
-        <article class="proyecto-item {% if loop.index0 is even %}reverse{% endif %}" data-reveal>
-          <div class="proyecto-item__media">
-            <div class="proyecto-item__zoom">
-              {% if proyecto.data.portada %}
-                <img src="{{ proyecto.data.portada }}" alt="{{ proyecto.data.title }}">
-              {% else %}
-                <div class="placeholder-foto">{{ proyecto.data.title }}, foto principal<br>(cargar desde /admin)</div>
-              {% endif %}
-            </div>
+        <a class="tarjeta" href="{{ proyecto.url }}" data-estado="{{ proyecto.data.estado | grupoEstado }}" data-reveal>
+          <div class="tarjeta__media">
+            {% if proyecto.data.portada %}
+              <img src="{{ proyecto.data.portada }}" alt="" loading="lazy">
+            {% else %}
+              <div class="placeholder-foto">{{ proyecto.data.title }}<br>(cargar foto desde /admin)</div>
+            {% endif %}
           </div>
-          <div class="proyecto-item__text">
-            <p class="proyecto-item__meta">{{ proyecto.data.anio or "[Año]" }} · {{ proyecto.data.ubicacion or "[Ubicación]" }}{% if proyecto.data.estado %} · {{ proyecto.data.estado }}{% endif %}</p>
-            <h3>{{ proyecto.data.title }}</h3>
-            <p>{{ proyecto.templateContent | safe }}</p>
-            <a class="proyecto-item__link" href="{{ proyecto.url }}">Ver el proyecto →</a>
-          </div>
-        </article>
+          <p class="proyecto-item__meta">{{ proyecto.data.anio }}{% if proyecto.data.estado %} · {{ proyecto.data.estado }}{% endif %}</p>
+          <h3>{{ proyecto.data.title }}</h3>
+          {% if proyecto.data.resumen %}<p>{{ proyecto.data.resumen }}</p>{% endif %}
+          <span class="proyecto-item__link">Ver el proyecto →</span>
+        </a>
       {% endif %}
+    {% endfor %}
+    </div>
+    <p class="filtro__vacio" data-filtro-vacio hidden>No hay proyectos en esta categoría todavía.</p>
+  </div>
+</section>
+
+<section id="antes-y-despues" class="antes-despues">
+  <div class="wrap">
+    <div class="servicios__head" data-reveal>
+      <h2>Antes y después</h2>
+      <p class="section-label">05 · El cambio</p>
+    </div>
+    {% for par in antesDespues.pares %}
+    <figure class="par" data-reveal>
+      <div class="par__fotos">
+        <div><img src="{{ par.antes }}" alt="{{ par.titulo }}, antes" loading="lazy"><span class="par__tag">Antes</span></div>
+        <div><img src="{{ par.despues }}" alt="{{ par.titulo }}, {{ par.etiquetaDespues | lower }}" loading="lazy"><span class="par__tag par__tag--despues">{{ par.etiquetaDespues }}</span></div>
+      </div>
+      <figcaption>{{ par.titulo }}</figcaption>
+    </figure>
     {% endfor %}
   </div>
 </section>
@@ -190,7 +235,7 @@ description: "Estudio de Arquitectura Noir: proyecto, dirección de obra e inter
 
 <section id="contacto" class="contacto">
   <div class="wrap">
-    <p class="section-label" data-reveal style="margin-bottom:36px">04 · Contacto</p>
+    <p class="section-label" data-reveal style="margin-bottom:36px">06 · Contacto</p>
     <div class="contacto__grid">
       <div>
         <h2 data-reveal>Conversemos sobre tu proyecto</h2>

@@ -1,0 +1,8 @@
+{
+  "pasos": [
+    { "titulo": "Primera charla", "texto": "Nos contás qué necesitás, vemos el terreno o el espacio y definimos el alcance del trabajo y los honorarios." },
+    { "titulo": "Proyecto", "texto": "Croquis, anteproyecto y renders para que veas el resultado antes de construir. Después, la documentación técnica y los trámites." },
+    { "titulo": "Presupuesto", "texto": "Presupuestos de mano de obra y materiales, para que sepas cuánto cuesta la obra antes de empezar." },
+    { "titulo": "Obra", "texto": "Dirección de obra con visitas y seguimiento, coordinando a los contratistas hasta la entrega." }
+  ]
+}

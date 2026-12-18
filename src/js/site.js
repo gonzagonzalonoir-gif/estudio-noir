@@ -54,3 +54,25 @@
     requestAnimationFrame(function () { heroMedia.style.transform = "scale(1)"; });
   }
 })();
+
+// Filtro de proyectos por estado (Todos / Obras construidas / En obra / Proyectos).
+(function () {
+  var filtro = document.querySelector("[data-filtro]");
+  if (!filtro) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll("#proyectos [data-estado]"));
+  var vacio = document.querySelector("[data-filtro-vacio]");
+  var botones = Array.prototype.slice.call(filtro.querySelectorAll("button"));
+  filtro.hidden = false;
+  botones.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f"), visibles = 0;
+      botones.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      items.forEach(function (el) {
+        var ver = f === "todos" || el.getAttribute("data-estado") === f;
+        el.hidden = !ver;
+        if (ver) { visibles++; el.querySelectorAll("[data-reveal]").forEach(function (r) { r.classList.add("is-visible"); }); el.classList.add("is-visible"); }
+      });
+      if (vacio) vacio.hidden = visibles > 0;
+    });
+  });
+})();

@@ -6,6 +6,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.setDataDeepMerge(true);
 
   // Deja solo los dígitos de un teléfono para armar el link de WhatsApp (wa.me).
+  // Agrupa el campo "estado" de /admin para el filtro de Proyectos.
+  eleventyConfig.addFilter("grupoEstado", function (estado) {
+    var e = (estado || "").toLowerCase();
+    if (e.indexOf("construida") !== -1) return "construida";
+    if (e.indexOf("construcción") !== -1 || e.indexOf("obra") !== -1) return "obra";
+    return "proyecto";
+  });
   eleventyConfig.addFilter("soloDigitos", function (valor) {
     return String(valor || "").replace(/\D/g, "");
   });
