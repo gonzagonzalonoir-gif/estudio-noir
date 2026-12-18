@@ -10,6 +10,6 @@ portada: /img/uploads/jardin-portada.jpg
 galeria:
   - /img/uploads/jardin-jazmines.jpg
   - /img/uploads/jardin-luz.jpg
-orden: 5
+orden: 6
 ---
 Un rincón del jardín pensado para jazmines. Armamos una estructura metálica pintada del mismo color que la pared y sumamos luces solares con fotocélula, que se encienden solas cuando oscurece.

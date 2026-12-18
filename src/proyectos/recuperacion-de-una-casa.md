@@ -14,6 +14,6 @@ galeria:
   - /img/uploads/urquiza-luz.jpg
   - /img/uploads/urquiza-cuarto-antes.jpg
   - /img/uploads/urquiza-cuarto-ahora.jpg
-orden: 6
+orden: 7
 ---
 Una casa que no necesitaba una reforma, sino volver a ser habitable. Trabajamos en pintura, terminaciones de pisos, arreglos, iluminación e instalación eléctrica exterior. La obra sigue en curso.

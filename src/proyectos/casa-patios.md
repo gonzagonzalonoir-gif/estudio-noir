@@ -10,7 +10,7 @@ portada: /img/uploads/patios-cocina.jpg
 galeria:
   - /img/uploads/patios-pasillo.jpg
   - /img/uploads/patios-biblioteca.jpg
-orden: 7
+orden: 8
 ---
 Casa Patios está en etapa de anteproyecto. Desde afuera se lee como una casa cerrada; al entrar, pasa todo lo contrario.
 

@@ -12,6 +12,6 @@ galeria:
   - /img/uploads/rack-prearmado.jpg
   - /img/uploads/rack-conexiones.jpg
   - /img/uploads/rack-instalacion.jpg
-orden: 4
+orden: 5
 ---
 Un rack de TV que diseñamos y fabricamos a medida. Se prearmó, se resolvieron las conexiones y se instaló en su lugar.
