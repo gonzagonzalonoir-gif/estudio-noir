@@ -446,7 +446,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Marquee ---------- */
 .marquee {
-  padding: 28px 0;
+  padding: 22px 0;
   background: var(--mist);
   overflow: hidden;
   border-top: 1px solid var(--pearl);
@@ -459,8 +459,8 @@ img { max-width: 100%; display: block; }
 .marquee__set {
   display: flex; align-items: center; gap: 32px; padding-right: 32px;
   font-family: var(--font-display);
-  font-size: clamp(15px,1.8vw,26px);
-  font-weight: 200; letter-spacing: var(--tracking-wide);
+  font-size: clamp(14px,1.6vw,22px);
+  font-weight: 100; letter-spacing: var(--tracking-wide);
   text-transform: uppercase; color: var(--navy);
   white-space: nowrap;
 }
@@ -675,3 +675,35 @@ img { max-width: 100%; display: block; }
 /* Primera idea (renders) en la página de cada proyecto */
 .proyecto-page__idea{margin-top:clamp(48px,8vw,96px)}
 .proyecto-page__idea-texto{max-width:60ch;margin:0 0 24px}
+
+/* ---------- Visor de fotos ---------- */
+.ampliable { cursor: zoom-in; }
+.ampliable:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+.visor-abierto, .visor-abierto body { overflow: hidden; }
+.visor {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(14, 26, 48, .94);
+  padding: 56px 72px;
+}
+.visor[hidden] { display: none; }
+.visor__img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.visor button {
+  position: absolute; background: none; border: 0; color: var(--mist);
+  font-family: var(--font-display); font-weight: 200; line-height: 1; cursor: pointer;
+  padding: 8px 14px; opacity: .85;
+}
+.visor button:hover, .visor button:focus-visible { opacity: 1; color: var(--sand); }
+.visor__cerrar { top: 12px; right: 16px; font-size: 44px; }
+.visor__flecha { top: 50%; transform: translateY(-50%); font-size: 64px; }
+.visor__flecha--ant { left: 8px; }
+.visor__flecha--sig { right: 8px; }
+.visor__flecha[hidden] { display: none; }
+.visor__contador {
+  position: absolute; bottom: 16px; left: 0; right: 0; margin: 0; text-align: center;
+  color: var(--mist); font-size: 14px; letter-spacing: .12em; opacity: .8;
+}
+@media (max-width: 700px) {
+  .visor { padding: 56px 8px; }
+  .visor__flecha { top: auto; bottom: 4px; transform: none; font-size: 48px; }
+}
