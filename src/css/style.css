@@ -446,7 +446,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- Marquee ---------- */
 .marquee {
-  padding: 64px 0;
+  padding: 28px 0;
   background: var(--mist);
   overflow: hidden;
   border-top: 1px solid var(--pearl);
@@ -457,10 +457,10 @@ img { max-width: 100%; display: block; }
   animation: noir-marquee 38s linear infinite;
 }
 .marquee__set {
-  display: flex; align-items: center; gap: 48px; padding-right: 48px;
+  display: flex; align-items: center; gap: 32px; padding-right: 32px;
   font-family: var(--font-display);
-  font-size: clamp(24px,4vw,60px);
-  font-weight: 300; letter-spacing: var(--tracking-wide);
+  font-size: clamp(15px,1.8vw,26px);
+  font-weight: 200; letter-spacing: var(--tracking-wide);
   text-transform: uppercase; color: var(--navy);
   white-space: nowrap;
 }
