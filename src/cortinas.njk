@@ -1,0 +1,104 @@
+---
+layout: base.njk
+title: Cortinas a medida en Concordia
+description: "Cortinas a medida en Concordia: roller blackout, sunscreen y traslúcidas, y bandas verticales. Cargá el ancho y el alto de tu ventana y pedí presupuesto por WhatsApp."
+waMensaje: "Hola, quiero presupuesto para cortinas a medida."
+---
+<header class="subpage-header">
+  <a class="subpage-header__inicio" href="/#top">
+    <img src="/img/logo-noir-mark-navy.png" alt="Estudio de Arquitectura Noir, ir al inicio">
+  </a>
+  <a class="volver" href="/#servicios">← Todos los servicios</a>
+</header>
+
+<main class="cortinas">
+  <section class="wrap cortinas__intro">
+    <h1>Cortinas a medida</h1>
+    <div>
+      <p>Roller y bandas verticales. Te ayudamos a elegir según la luz, la orientación y el uso de cada ambiente. Pasanos las medidas de tu ventana y te respondemos con el presupuesto.</p>
+      <a class="boton boton--navy" href="#presupuesto">Cargar mis medidas</a>
+    </div>
+  </section>
+
+  <section class="cortinas__telas">
+    <div class="wrap">
+      <h2>Qué cortina te conviene</h2>
+      <ul class="telas">
+        <li>
+          <div class="ventana" data-tela="blackout" aria-hidden="true"><span class="ventana__tela"></span></div>
+          <h3>Roller blackout</h3>
+          <p>La tela no deja pasar la luz. Para dormitorios y para ver películas. Por los costados siempre entra un poco de claridad.</p>
+        </li>
+        <li>
+          <div class="ventana" data-tela="sunscreen" aria-hidden="true"><span class="ventana__tela"></span></div>
+          <h3>Roller sunscreen</h3>
+          <p>Baja el sol y el reflejo, y de día seguís viendo hacia afuera. Para livings, cocinas y oficinas. De noche, con la luz prendida, se ve desde la calle.</p>
+        </li>
+        <li>
+          <div class="ventana" data-tela="traslucida" aria-hidden="true"><span class="ventana__tela"></span></div>
+          <h3>Roller traslúcida</h3>
+          <p>Deja pasar una luz suave y tapa la vista directa. Para ambientes que necesitan claridad y algo de privacidad.</p>
+        </li>
+        <li>
+          <div class="ventana" data-tela="bandas" aria-hidden="true"><span class="ventana__tela"></span></div>
+          <h3>Bandas verticales</h3>
+          <p>Tiras que giran para regular la luz y se corren hacia el costado. Para ventanales y puertas balcón.</p>
+        </li>
+      </ul>
+      <p class="cortinas__aclaracion">Dibujos orientativos.</p>
+    </div>
+  </section>
+
+  <section id="presupuesto" class="wrap presu">
+    <div>
+      <h2>Pedí tu presupuesto</h2>
+      <p class="presu__lede">Medí el ancho y el alto de la ventana, de borde a borde y en centímetros. No le sumes nada: lo que la cortina necesita de más arriba, abajo y a los costados lo calculamos nosotros. Si no podés medir, escribinos y lo coordinamos.</p>
+    </div>
+    <div class="previa" data-previa aria-hidden="true" hidden>
+      <div class="previa__caja"><div class="ventana" data-tela="blackout"><span class="ventana__tela"></span></div></div>
+      <p data-previa-texto></p>
+    </div>
+    <div>
+      <noscript><p>Para cotizar, <a href="https://wa.me/{{ home.whatsapp | soloDigitos }}">escribinos por WhatsApp</a> con el ancho, el alto y el tipo de cortina.</p></noscript>
+      <form data-presu data-wa="{{ home.whatsapp | soloDigitos }}" novalidate hidden>
+        <div data-ventanas></div>
+        <button type="button" class="presu__agregar" data-agregar>+ Agregar otra ventana</button>
+        <label class="campo">Tu nombre (opcional)<input type="text" name="nombre" autocomplete="name"></label>
+        <button type="submit" class="boton boton--navy">Enviar por WhatsApp →</button>
+        <p class="presu__nota">Se abre WhatsApp con el mensaje armado. Si podés, sumale una foto de la ventana.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<template data-ventana-tpl>
+  <fieldset class="vent">
+    <legend></legend>
+    <button type="button" class="vent__quitar" data-quitar>Quitar</button>
+    <div class="vent__medidas">
+      <label class="campo">Ancho (cm)<input type="text" inputmode="decimal" name="ancho" placeholder="150" autocomplete="off"></label>
+      <label class="campo">Alto (cm)<input type="text" inputmode="decimal" name="alto" placeholder="120" autocomplete="off"></label>
+    </div>
+    <p class="vent__error" role="alert" hidden></p>
+    <div class="vent__medidas">
+      <label class="campo">Cortina
+        <select name="tela">
+          <option value="blackout">Roller blackout</option>
+          <option value="sunscreen">Roller sunscreen</option>
+          <option value="traslucida">Roller traslúcida</option>
+          <option value="bandas">Bandas verticales</option>
+          <option value="asesorar">No sé, asesorame</option>
+        </select>
+      </label>
+      <label class="campo">Ambiente (opcional)<input type="text" name="ambiente" placeholder="Living" autocomplete="off"></label>
+    </div>
+  </fieldset>
+</template>
+
+<footer class="cortinas__pie">
+  <div class="wrap">
+    <span class="site-footer__brand">Estudio de Arquitectura Noir</span>
+    <span class="site-footer__legal">Arq. Gonzalo Noir · Mat. 12.656 · Concordia, Entre Ríos</span>
+  </div>
+</footer>
+<script src="/js/cortinas.js" defer></script>

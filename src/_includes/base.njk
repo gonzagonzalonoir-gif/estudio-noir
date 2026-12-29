@@ -23,7 +23,7 @@
 <body>
   {{ content | safe }}
   {% if home.whatsapp %}
-  <a class="wa-fijo" data-wa-fijo href="https://wa.me/{{ home.whatsapp | soloDigitos }}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+  <a class="wa-fijo" data-wa-fijo href="https://wa.me/{{ home.whatsapp | soloDigitos }}{% if waMensaje %}?text={{ waMensaje | urlencode }}{% endif %}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
   {% endif %}
   <script src="/js/site.js" defer></script>
 </body>
