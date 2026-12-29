@@ -730,7 +730,7 @@ img { max-width: 100%; display: block; }
 }
 .cortinas__intro p { margin: 0 0 28px; font-size: 18px; line-height: 1.75; max-width: 46ch; }
 .cortinas__telas { background: var(--pearl); padding: 96px 0; }
-.telas { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px; }
+.telas { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 56px 32px; }
 .telas p { margin: 0; font-size: 15.5px; line-height: 1.75; color: var(--texto-suave); max-width: 44ch; }
 .telas .ventana { aspect-ratio: 5/4; }
 .cortinas__aclaracion { margin: 32px 0 0; font-size: 13px; color: var(--texto-suave); }
@@ -758,6 +758,21 @@ img { max-width: 100%; display: block; }
 }
 [data-tela="traslucida"] .ventana__tela { background: rgba(248,241,226,.72); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
 
+[data-tela="natural"] .ventana__tela {
+  background:
+    repeating-linear-gradient(0deg, rgba(112,86,54,.28) 0 1px, transparent 1px 4px, rgba(255,250,236,.3) 4px 5px, transparent 5px 9px),
+    repeating-linear-gradient(90deg, rgba(112,86,54,.2) 0 1px, transparent 1px 5px),
+    rgba(205,180,142,.9);
+}
+.telas__motor { background: var(--navy); padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; }
+.telas .telas__motor h3 { color: var(--mist); margin-top: 0; }
+.telas .telas__motor p { color: var(--pearl); }
+.medir { margin: 0 0 20px; padding-left: 20px; font-size: 16px; line-height: 1.65; color: var(--texto-suave); max-width: 54ch; }
+.medir li + li { margin-top: 8px; }
+.medir strong { color: var(--navy); }
+.presu .presu__lede:first-of-type { margin-bottom: 16px; }
+.presu__check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 20px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.presu__check input { width: 22px; height: 22px; margin: 0; accent-color: var(--navy); }
 [data-tela="bandas"] .ventana__tela {
   height: 94%; border-bottom: 0; border-top: 6px solid #8b7a65;
   background: repeating-linear-gradient(90deg, #d8cbb6 0, #efe6d6 15px, #c9baa3 20px, transparent 20px, transparent 27px);
