@@ -7,7 +7,7 @@
   var previa = document.querySelector("[data-previa]");
   var dibujo = previa.querySelector(".ventana");
   var texto = previa.querySelector("[data-previa-texto]");
-  var TELAS = { blackout: "roller blackout", sunscreen: "roller sunscreen", traslucida: "roller traslúcida", bandas: "bandas verticales", asesorar: "a definir, necesito asesoramiento" };
+  var TELAS = { blackout: "roller blackout", sunscreen: "roller sunscreen", traslucida: "roller filtro de luz", natural: "roller natural", bandas: "bandas verticales", asesorar: "a definir, necesito asesoramiento" };
   var MIN = 20, MAX = 600;
   form.hidden = previa.hidden = false;
 
@@ -84,10 +84,10 @@
     var lineas = ventanas().map(function (v, i) {
       var amb = campo(v, "ambiente").value.trim();
       return (i + 1) + ") " + (amb ? amb + ": " : "") + fmt(num(campo(v, "ancho"))) + " cm de ancho x " +
-        fmt(num(campo(v, "alto"))) + " cm de alto. Cortina: " + TELAS[campo(v, "tela").value] + ".";
+        fmt(num(campo(v, "alto"))) + " cm de alto. Cortina: " + TELAS[campo(v, "tela").value] + ". Colocación: " + (campo(v, "lugar").value || "a definir") + ".";
     });
     var nombre = form.elements.nombre.value.trim();
-    var msg = "Hola, quiero presupuesto para cortinas a medida. Estas son las medidas de la ventana:\n\n" + lineas.join("\n") + (nombre ? "\n\nMi nombre: " + nombre : "");
+    var msg = "Hola, quiero presupuesto para cortinas a medida. Estas son las medidas de la ventana:\n\n" + lineas.join("\n") + (form.elements.motor.checked ? "\n\nQuiero cotizar las roller con motor." : "") + (nombre ? "\n\nMi nombre: " + nombre : "");
     var link = document.createElement("a");
     link.href = "https://wa.me/" + form.getAttribute("data-wa") + "?text=" + encodeURIComponent(msg);
     link.target = "_blank"; link.rel = "noopener";

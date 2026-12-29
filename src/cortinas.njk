@@ -1,7 +1,7 @@
 ---
 layout: base.njk
 title: Cortinas a medida en Concordia
-description: "Cortinas a medida en Concordia: roller blackout, sunscreen y traslúcidas, y bandas verticales. Cargá el ancho y el alto de tu ventana y pedí presupuesto por WhatsApp."
+description: "Cortinas a medida en Concordia: roller blackout, sunscreen, filtro de luz y telas naturales, y bandas verticales. Cargá el ancho y el alto de tu ventana y pedí presupuesto por WhatsApp."
 waMensaje: "Hola, quiero presupuesto para cortinas a medida."
 ---
 <header class="subpage-header">
@@ -27,7 +27,7 @@ waMensaje: "Hola, quiero presupuesto para cortinas a medida."
         <li>
           <div class="ventana" data-tela="blackout" aria-hidden="true"><span class="ventana__tela"></span></div>
           <h3>Roller blackout</h3>
-          <p>La tela no deja pasar la luz. Para dormitorios y para ver películas. Por los costados siempre entra un poco de claridad.</p>
+          <p>La tela no deja pasar la luz. Para dormitorios y para ver películas. Por los costados entra un poco de claridad; si te molesta, conviene colocarla por fuera del hueco.</p>
         </li>
         <li>
           <div class="ventana" data-tela="sunscreen" aria-hidden="true"><span class="ventana__tela"></span></div>
@@ -36,13 +36,22 @@ waMensaje: "Hola, quiero presupuesto para cortinas a medida."
         </li>
         <li>
           <div class="ventana" data-tela="traslucida" aria-hidden="true"><span class="ventana__tela"></span></div>
-          <h3>Roller traslúcida</h3>
-          <p>Deja pasar una luz suave y tapa la vista directa. Para ambientes que necesitan claridad y algo de privacidad.</p>
+          <h3>Roller filtro de luz</h3>
+          <p>Deja pasar una luz suave y corta la vista desde los dos lados. Según la tela, puede notarse apenas el contorno de las cosas.</p>
+        </li>
+        <li>
+          <div class="ventana" data-tela="natural" aria-hidden="true"><span class="ventana__tela"></span></div>
+          <h3>Roller natural</h3>
+          <p>Telas de lino, yute o algodón, con textura a la vista. Para ambientes cálidos donde la cortina también es parte de la decoración.</p>
         </li>
         <li>
           <div class="ventana" data-tela="bandas" aria-hidden="true"><span class="ventana__tela"></span></div>
           <h3>Bandas verticales</h3>
           <p>Tiras que giran para regular la luz y se corren hacia el costado. Para ventanales y puertas balcón.</p>
+        </li>
+        <li class="telas__motor">
+          <h3>Con motor</h3>
+          <p>Las roller también pueden ir motorizadas: sin cadena a la vista y con un solo control para varias cortinas. Marcalo en el pedido y te lo cotizamos.</p>
         </li>
       </ul>
       <p class="cortinas__aclaracion">Dibujos orientativos.</p>
@@ -52,7 +61,14 @@ waMensaje: "Hola, quiero presupuesto para cortinas a medida."
   <section id="presupuesto" class="wrap presu">
     <div>
       <h2>Pedí tu presupuesto</h2>
-      <p class="presu__lede">Medí el ancho y el alto de la ventana, de borde a borde y en centímetros. No le sumes nada: lo que la cortina necesita de más arriba, abajo y a los costados lo calculamos nosotros. Si no podés medir, escribinos y lo coordinamos.</p>
+      <p class="presu__lede">Pasanos las medidas del hueco de la ventana, en centímetros.</p>
+      <ul class="medir">
+        <li><strong>Ancho:</strong> medilo en la parte de arriba, de borde a borde.</li>
+        <li><strong>Alto:</strong> medí a la izquierda, al medio y a la derecha, y anotá el mayor.</li>
+        <li><strong>Sin sumar ni descontar nada:</strong> el ajuste para la cortina lo hacemos nosotros.</li>
+        <li><strong>Dentro del hueco:</strong> una roller necesita al menos 6 cm de profundidad. Si no los tenés, va por fuera.</li>
+      </ul>
+      <p class="presu__lede">Si no podés medir, escribinos y lo coordinamos.</p>
     </div>
     <div class="previa" data-previa aria-hidden="true" hidden>
       <div class="previa__caja"><div class="ventana" data-tela="blackout"><span class="ventana__tela"></span></div></div>
@@ -63,6 +79,7 @@ waMensaje: "Hola, quiero presupuesto para cortinas a medida."
       <form data-presu data-wa="{{ home.whatsapp | soloDigitos }}" novalidate hidden>
         <div data-ventanas></div>
         <button type="button" class="presu__agregar" data-agregar>+ Agregar otra ventana</button>
+        <label class="presu__check"><input type="checkbox" name="motor"> Quiero cotizar las roller con motor</label>
         <label class="campo">Tu nombre (opcional)<input type="text" name="nombre" autocomplete="name"></label>
         <button type="submit" class="boton boton--navy">Enviar por WhatsApp →</button>
         <p class="presu__nota">Se abre WhatsApp con el mensaje armado. Si podés, sumale una foto de la ventana.</p>
@@ -85,13 +102,21 @@ waMensaje: "Hola, quiero presupuesto para cortinas a medida."
         <select name="tela">
           <option value="blackout">Roller blackout</option>
           <option value="sunscreen">Roller sunscreen</option>
-          <option value="traslucida">Roller traslúcida</option>
+          <option value="traslucida">Roller filtro de luz</option>
+          <option value="natural">Roller natural</option>
           <option value="bandas">Bandas verticales</option>
           <option value="asesorar">No sé, asesorame</option>
         </select>
       </label>
-      <label class="campo">Ambiente (opcional)<input type="text" name="ambiente" placeholder="Living" autocomplete="off"></label>
+      <label class="campo">Dónde va
+        <select name="lugar">
+          <option value="">No sé todavía</option>
+          <option value="dentro del hueco">Dentro del hueco</option>
+          <option value="por fuera del hueco">Por fuera, sobre la pared</option>
+        </select>
+      </label>
     </div>
+    <label class="campo">Ambiente (opcional)<input type="text" name="ambiente" placeholder="Living" autocomplete="off"></label>
   </fieldset>
 </template>
 
